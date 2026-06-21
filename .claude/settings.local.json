@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open index.html)",
+      "Bash(python3 -m http.server 5500)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5500/)",
+      "Bash(curl -s -o /dev/null -w \"server responding: HTTP %{http_code}\\\\n\" http://localhost:5500/)",
+      "Bash(open http://localhost:5500/)"
+    ]
+  }
+}

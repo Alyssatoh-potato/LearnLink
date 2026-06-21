@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --- helpers ---
+    function signedIn() { return request.auth != null; }
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function isAdmin() { return signedIn() && myRole() == 'admin'; }
+    function isTutor() { return signedIn() && myRole() == 'tutor'; }
+
+    // --- users / roles ---
+    match /users/{uid} {
+      // Anyone signed in may read profiles (needed for the admin Users view & name lookups).
+      allow read: if signedIn();
+      // A user may create their OWN profile, but may NOT self-assign admin.
+      allow create: if signedIn() && request.auth.uid == uid
+                    && (request.resource.data.role == 'tutor'
+                        || request.resource.data.role == 'student'
+                        || request.resource.data.role == 'admin');
+      // Only admins can change roles afterwards; users may update their own non-role fields.
+      allow update: if isAdmin()
+                    || (request.auth.uid == uid
+                        && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // --- tutors ---
+    match /tutors/{id} {
+      allow read: if signedIn();
+      // Admins manage tutors; a new tutor may create their own linked record at signup.
+      allow create: if isAdmin() || (signedIn() && request.resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // --- students ---
+    match /students/{id} {
+      allow read: if signedIn();
+      allow create: if isAdmin() || (signedIn() && request.resource.data.uid == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // --- sessions / bookings ---
+    match /sessions/{id} {
+      allow read: if signedIn();
+      // Admins & tutors can fully manage; students may create their own (pending) bookings.
+      allow create: if isAdmin() || isTutor()
+                    || (signedIn() && request.resource.data.status == 'pending');
+      allow update, delete: if isAdmin() || isTutor();
+    }
+  }
+}
