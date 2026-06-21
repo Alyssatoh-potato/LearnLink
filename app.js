@@ -1,5 +1,5 @@
 /* ============================================================
-   BrightPath — Tuition Management
+   LearnLink — Tuition Management
    Firebase Auth + Firestore · Role-based access (admin/tutor/student)
    ============================================================ */
 import { auth, db, googleProvider, ADMIN_EMAILS } from "./firebase-config.js";
@@ -47,11 +47,11 @@ function setAuthMode(mode) {
   authMode = mode;
   const signup = mode === 'signup';
   $('#authTitle').textContent = signup ? 'Create your account' : 'Welcome back';
-  $('#authSubtitle').textContent = signup ? 'Join BrightPath in a few seconds' : 'Sign in to your BrightPath account';
+  $('#authSubtitle').textContent = signup ? 'Join LearnLink in a few seconds' : 'Sign in to your LearnLink account';
   $('#authSubmit').textContent = signup ? 'Create Account' : 'Sign In';
   $('#nameField').hidden = !signup;
   $('#roleField').hidden = !signup;
-  $('#toggleText').textContent = signup ? 'Already have an account?' : 'New to BrightPath?';
+  $('#toggleText').textContent = signup ? 'Already have an account?' : 'New to LearnLink?';
   $('#toggleMode').textContent = signup ? 'Sign in' : 'Create an account';
   authError('');
 }
@@ -597,7 +597,7 @@ function tutorForm(editId) {
     <div class="field"><label>Full name</label><input type="text" id="f_name" value="${esc(t.name)}" placeholder="e.g. Dr. Alex Rivera" /></div>
     <div class="field-row">
       <div class="field"><label>Subject</label><select id="f_subject">${SUBJECTS.map(sub => `<option ${sub === t.subject ? 'selected' : ''}>${sub}</option>`).join('')}</select></div>
-      <div class="field"><label>Email</label><input type="text" id="f_email" value="${esc(t.email)}" placeholder="name@brightpath.io" /></div>
+      <div class="field"><label>Email</label><input type="text" id="f_email" value="${esc(t.email)}" placeholder="name@learnlink.io" /></div>
     </div>
     <div class="field"><label>Colour tag</label><div style="display:flex;gap:10px" id="f_colors">${PALETTE.map(c => `<button type="button" class="color-pick" data-color="${c}" style="width:34px;height:34px;border-radius:10px;background:${c};border:3px solid ${c === t.color ? '#16203a' : 'transparent'}"></button>`).join('')}</div></div>
     <div class="modal-actions"><button class="btn-ghost" id="cancelBtn">Cancel</button><button class="btn-primary" id="saveBtn">${editId ? 'Save' : 'Add Tutor'}</button></div>`;

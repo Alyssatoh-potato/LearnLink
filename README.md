@@ -1,4 +1,4 @@
-# BrightPath — Tuition Management
+# LearnLink — Tuition Management
 
 A tuition centre management web app that tracks schedules, assigns tutors to students, and
 manages booking sessions. Built with a calm blue–green–purple theme.
