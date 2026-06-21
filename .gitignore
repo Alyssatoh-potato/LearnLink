@@ -11,3 +11,6 @@ Thumbs.db
 
 # Dependencies (not used now, but ignored if you add npm later)
 node_modules/
+
+# Claude Code local settings
+.claude/
